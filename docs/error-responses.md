@@ -2,11 +2,6 @@
 
 What each HTTP status code means when you create or update production locations, and how your integration should handle it.
 
-| I'm calling… | API | Jump to |
-|---|---|---|
-| `POST /api/facilities/` | Legacy | [Create or match a facility](#legacy-post-apifacilities) |
-| `PATCH /api/v1/production-locations/{os_id}/` | v1 | [Update a production location](#patch-apiv1production-locationsos_id) |
-
 > [!WARNING]
 > **Don't treat every `2xx` as success.** On the legacy endpoint, a submission that could not be geocoded or matched still returns `200`. If your code only checks for `2xx`, it will drop those records without telling you. [Read why](#a-200-is-not-always-a-success).
 
@@ -38,7 +33,7 @@ To avoid losing records:
 
 ---
 
-## `PATCH /api/v1/production-locations/{os_id}/`
+## New Endpoints `POST or PATCH /api/v1/production-locations/{os_id}/`
 
 | Status | Meaning |
 |---|---|
