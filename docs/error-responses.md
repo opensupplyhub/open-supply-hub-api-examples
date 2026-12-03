@@ -2,9 +2,6 @@
 
 What each HTTP status code means when you create or update production locations, and how your integration should handle it.
 
-> [!WARNING]
-> **Don't treat every `2xx` as success.** On the legacy endpoint, a submission that could not be geocoded or matched still returns `200`. If your code only checks for `2xx`, it will drop those records without telling you. [Read why](#a-200-is-not-always-a-success).
-
 ---
 
 ## Legacy `POST /api/facilities/`
@@ -22,6 +19,9 @@ What each HTTP status code means when you create or update production locations,
 | `503` | OS Hub is in maintenance mode. |
 
 ### A `200` is not always a success
+
+> [!WARNING]
+> **Don't treat every `2xx` as success.** On the legacy endpoint, a submission that could not be geocoded or matched still returns `200`, not a `4xx`. If your code only checks for `2xx`, it will drop those records without telling you.
 
 When an address cannot be geocoded, the API returns `200`, not a `4xx`. The body has a `status` field set to `GEOCODED_NO_RESULTS` and a message saying so. A matching error behaves the same way.
 
