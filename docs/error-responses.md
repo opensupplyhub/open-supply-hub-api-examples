@@ -36,19 +36,6 @@ To avoid losing records:
 2. On **every `200`**, read the `status` field in the body before deciding what happened.
 3. Log or queue any `200` whose `status` shows a geocoding or matching problem, so someone can fix the address and resubmit.
 
-```python
-if response.status_code == 201:
-    mark_created(record)
-elif response.status_code == 200:
-    body = response.json()
-    if body.get("status") == "GEOCODED_NO_RESULTS":
-        flag_for_review(record, body)   # address could not be geocoded
-    else:
-        handle_match_result(record, body)  # check status for a match error too
-else:
-    handle_error(record, response)
-```
-
 ---
 
 ## `PATCH /api/v1/production-locations/{os_id}/`
@@ -91,35 +78,5 @@ There are two different `429` responses, and they need different handling. The m
 | **`Retry-After` header** | Yes: the number of seconds to wait. The body also says when the API will be available. | No. |
 | **What to do** | Wait for the `Retry-After` period, then retry with backoff. Don't retry in a tight loop. | Treat it as **already submitted**. Don't retry it unchanged: it will keep failing until the 15-minute window expires. |
 
-```python
-if response.status_code == 429:
-    retry_after = response.headers.get("Retry-After")
-    if retry_after:
-        sleep(int(retry_after))       # rate limit: wait, then retry
-        retry_with_backoff(record)
-    else:
-        mark_already_submitted(record)  # duplicate guard: don't resend
-```
-
 > [!TIP]
 > Check for the `Retry-After` header first. If it is missing, the `429` is the duplicate guard, not a rate limit.
-
----
-
-## Quick reference
-
-| Status | Legacy `POST /api/facilities/` | v1 `PATCH /api/v1/production-locations/{os_id}/` |
-|---|---|---|
-| `200` | Match only, **or** geocoding/matching failed: check `status` | — |
-| `201` | Created | — |
-| `202` | — | Accepted for moderation |
-| `400` | Parse or validation error | Bad query params or body not a JSON object |
-| `401` | Not authenticated or account not confirmed | — |
-| `402` | API allowance used up | — |
-| `403` | Missing submit or private-submit entitlement | — |
-| `404` | — | Unknown OS ID |
-| `409` | — | Duplicate or data-quality warning |
-| `422` | — | Field validation error |
-| `429` | Throttled | Throttled or identical resubmission |
-| `500` | Geocoder error | Unexpected error |
-| `503` | Maintenance mode | Maintenance mode |
