@@ -17,7 +17,7 @@ Complete each of these before your first PATCH call:
 
 | # | Requirement | Details |
 |---|---|---|
-| 1 | **Your locations are mapped to OS IDs** | Every production location you want to submit data for must already have an OS ID. You need the full list of OS IDs, matched to your own records, before you can submit. Work with OS Hub on matching, or upload locations yourself (see [Preparing Data](https://info.opensupplyhub.org/resources/preparing-data) and [Uploading Data](https://info.opensupplyhub.org/resources/uploading-to-open-supply-hub). |
+| 1 | **Your locations are mapped to OS IDs** | Every production location you want to submit data for must already have an OS ID. You need the full list of OS IDs, matched to your own records, before you can submit. Work with OS Hub on matching (see [Preparing Data](https://info.opensupplyhub.org/resources/preparing-data) and [Uploading Data](https://info.opensupplyhub.org/resources/uploading-to-open-supply-hub)). |
 | 2 | **Your data points are confirmed** | Agree with OS Hub which data points will appear on Spotlight. |
 | 3 | **You have your Spotlight schema** | OS Hub sends you a JSON schema built for your data points. Your request body must match it. |
 | 4 | **You have API access and Spotlight permission** | API access is enabled on your **contributor account**, and OS Hub grants the Spotlight PATCH permission to your authorized users. |
