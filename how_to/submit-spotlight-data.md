@@ -23,7 +23,7 @@ Complete each of these before your first PATCH call:
 | 4 | **You have API access and Spotlight permission** | API access is enabled on your **contributor account**, and OS Hub grants the Spotlight PATCH permission to your authorized users. |
 
 > [!NOTE]
-> **New to the OS Hub API?** Follow the [Quick Start Guide](./quick-start.md) first to activate your account and get your API token.
+> **New to the OS Hub API?** Follow the [Quick Start Guide](https://github.com/opensupplyhub/open-supply-hub-api-examples/blob/main/how_to/1_quick_start_guide.md) first to activate your account and get your API token.
 
 > [!WARNING]
 > **Submit from your contributor account.** Spotlight data must come from the same account OS Hub enabled for your organization, so attribution displays consistently on OS Hub.
@@ -167,7 +167,7 @@ GET /api/v1/moderation-events/{moderation_id}/
 
 ## Errors
 
-For status codes and error formats, see [Error responses](./error-responses.md). The most common Spotlight issues:
+For status codes and error formats, see [Error responses](https://github.com/opensupplyhub/open-supply-hub-api-examples/blob/main/docs/error-responses.md). The most common Spotlight issues:
 
 | Problem | Likely cause |
 |---|---|
