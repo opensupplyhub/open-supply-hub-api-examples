@@ -193,6 +193,3 @@ Once OS Hub confirms your staging tests passed and clears you for production.
 
 **Does a `202` mean my data is live?**
 No. It means the submission is queued for moderation. Moderation is automated and should take about 15 minutes. You can use the `moderation_id` to check its status.
-
-**Where are more code examples?**
-See the [OS Hub API Examples repository](https://github.com/opensupplyhub).
