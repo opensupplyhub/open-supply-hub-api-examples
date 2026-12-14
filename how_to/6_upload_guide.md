@@ -46,8 +46,6 @@ All requests must be submitted in JSON format with the following structure:
 | `facility_type_processing_type` | String | Combined field for facility type and processing type. Matching processing types automatically add associated facility types |
 | `parent_company` | String | Company with majority ownership of the facility |
 | `number_of_workers` | Integer or String | Number or range of workers (e.g., `"100"` or `"100-150"`) |
-| `isic_4` | Array of objects | Industry classification in ISIC Rev. 4. Each object can include `section`, `division`, `group` and `class` keys, e.g. `[{"class": "1410 - Manufacture of wearing apparel, except fur apparel"}]`. Up to 15 objects, no duplicates. See the [UN ISIC page](https://unstats.un.org/unsd/classifications/Econ/isic) for codes |
-| `isic_5` | Array of objects | Industry classification in ISIC Rev. 5. Same format as `isic_4`. Up to 15 objects, no duplicates. Every object must include a valid ISIC Rev. 5 code |
 
 ## Examples
 
