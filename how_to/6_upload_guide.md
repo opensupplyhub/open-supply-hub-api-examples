@@ -46,8 +46,8 @@ All requests must be submitted in JSON format with the following structure:
 | `facility_type_processing_type` | String | Combined field for facility type and processing type. Matching processing types automatically add associated facility types |
 | `parent_company` | String | Company with majority ownership of the facility |
 | `number_of_workers` | Integer or String | Number or range of workers (e.g., `"100"` or `"100-150"`) |
-| `isic_4` | String | Industry classification in ISIC Rev. 4. Accepts ISIC codes at any level (e.g. `C`, `14`, `141`, `1410`) or official UN titles (e.g. `"Weaving of textiles"`). Separate several values with `\|`, e.g. `"1410\|Weaving of textiles"`. Up to 15 values. Values that don't match an ISIC Rev. 4 category are skipped |
-| `isic_5` | String | Industry classification in ISIC Rev. 5. Same format as `isic_4`. Values that don't match an ISIC Rev. 5 category are skipped |
+| `isic_4` | String | Industry classification in ISIC Rev. 4. Accepts ISIC codes at any level (e.g. `C`, `14`, `141`, `1410`) or official UN titles (e.g. `"Weaving of textiles"`). Separate several values with `\|`, e.g. `"1410\|Weaving of textiles"`. Up to 15 values. Values that don't match an ISIC Rev. 4 category are skipped. See [ISIC codes on OS Hub](https://info.opensupplyhub.org/resources/isic-codes-on-open-supply-hub) |
+| `isic_5` | String | Industry classification in ISIC Rev. 5. Same format as `isic_4`. Values that don't match an ISIC Rev. 5 category are skipped. See [ISIC codes on OS Hub](https://info.opensupplyhub.org/resources/isic-codes-on-open-supply-hub) |
 
 ## Examples
 
